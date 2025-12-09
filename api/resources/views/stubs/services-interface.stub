@@ -1,0 +1,5 @@
+<?php
+namespace App\Services\Interfaces\{{namespace}};
+use App\Services\Interfaces\BaseServicesInterface;
+interface {{module}}ServicesInterface extends BaseServicesInterface{
+}

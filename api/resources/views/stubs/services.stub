@@ -1,0 +1,38 @@
+<?php
+namespace App\Services\Impl\{{namespace}};
+use App\Services\Interfaces\{{namespace}}\{{module}}ServicesInterface;
+use App\Services\Impl\BaseServices;
+use App\Http\Repository\{{namespace}}\{{module}}Repo;
+use App\Services\Impl\BaseCacheServices;
+class {{module}}Services extends BaseServices implements {{module}}ServicesInterface{
+    protected $repository;
+    //  protected $perpage = 2;
+    
+    protected $searchFields = ['name'];
+    protected $simpleFilter = ['publish'];
+    protected $complexFilter = [];
+
+    protected $withFilter = [''];
+
+    protected $cacheTagClear = [];
+
+    //Cache
+    protected $cacheKeyPrefix = '{{table}}';
+ 
+    public function __construct({{module}}Repo $repository){
+        $this->repository = $repository;
+        parent::__construct($repository);
+    }
+
+    protected function prepareModelData():self{
+        $request = $this->context['request'];
+        $fillable = $this->repository->getFillable();
+        $this->context['payload'] = $request->only($fillable);
+        return $this;
+    }
+
+    protected function getCacheKeyPrefix():string{
+        return $this->cacheKeyPrefix;
+    }
+
+}

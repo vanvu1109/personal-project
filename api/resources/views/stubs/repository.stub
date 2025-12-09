@@ -1,0 +1,15 @@
+<?php
+namespace App\Http\Repository\{{namespace}};
+use App\Models\{{namespace}};
+use App\Http\Repository\BaseRepo;
+
+class {{module}}Repo extends BaseRepo
+{
+    protected $model;
+    public function __construct(
+        {{module}} $model)
+    {
+        $this->model = $model;
+        parent::__construct($model);
+    }
+}
